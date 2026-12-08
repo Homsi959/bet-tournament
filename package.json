@@ -1,0 +1,31 @@
+{
+  "name": "bet-tournament",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Bet tournament leaderboard backed by PostgreSQL and RabbitMQ",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/src/main.js",
+    "db:migrate": "node --env-file-if-exists=.env dist/src/migrate.js",
+    "publish": "node --env-file-if-exists=.env dist/src/publish.js",
+    "test": "npm run build && node --env-file-if-exists=.env --test dist/test/*.test.js",
+    "test:unit": "npm run build && node --test dist/test/scoring.test.js"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.2.12",
+    "@nestjs/core": "11.2.12",
+    "@nestjs/platform-express": "11.2.12",
+    "amqplib": "2.4.3",
+    "pg": "8.23.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@types/node": "24.19.2",
+    "@types/pg": "8.23.1",
+    "typescript": "5.9.3"
+  }
+}
